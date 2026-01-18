@@ -1,0 +1,84 @@
+{
+  "realm": "healthflow-municipal",
+  "enabled": true,
+  "displayName": "HealthFlow Municipal",
+
+  "roles": {
+    "realm": [
+      {"name": "CASE_AGENT"},
+      {"name": "CASE_MANAGER"},
+      {"name": "AUDITOR"},
+      {"name": "ADMIN"}
+    ]
+  },
+
+  "clients": [
+    {
+      "clientId": "healthflow-api",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false,
+      "serviceAccountsEnabled": false
+    },
+    {
+      "clientId": "healthflow-web",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173"
+      ]
+    }
+  ],
+
+  "users": [
+    {
+      "username": "agent1",
+      "enabled": true,
+      "firstName": "Case",
+      "lastName": "Agent",
+      "email": "agent1@healthflow.local",
+      "emailVerified": true,
+      "realmRoles": ["CASE_AGENT"],
+      "credentials": [
+        {"type": "password", "value": "agent1", "temporary": false}
+      ]
+    },
+    {
+      "username": "manager1",
+      "enabled": true,
+      "firstName": "Case",
+      "lastName": "Manager",
+      "email": "manager1@healthflow.local",
+      "emailVerified": true,
+      "realmRoles": ["CASE_MANAGER"],
+      "credentials": [
+        {"type": "password", "value": "manager1", "temporary": false}
+      ]
+    },
+    {
+      "username": "auditor1",
+      "enabled": true,
+      "firstName": "Audit",
+      "lastName": "User",
+      "email": "auditor1@healthflow.local",
+      "emailVerified": true,
+      "realmRoles": ["AUDITOR"],
+      "credentials": [
+        {"type": "password", "value": "auditor1", "temporary": false}
+      ]
+    },
+    {
+      "username": "admin1",
+      "enabled": true,
+      "credentials": [{"type": "password", "value": "admin1", "temporary": false}],
+      "realmRoles": ["ADMIN"]
+    }
+  ]
+}

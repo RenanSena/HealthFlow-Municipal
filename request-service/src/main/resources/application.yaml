@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: request-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/healthflow
+    username: healthflow
+    password: healthflow
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8081/realms/healthflow-municipal/protocol/openid-connect/certs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    org.flywaydb: INFO
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    com.healthflow: DEBUG

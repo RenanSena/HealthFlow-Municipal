@@ -1,0 +1,61 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: healthflow-postgres
+    environment:
+      POSTGRES_DB: healthflow
+      POSTGRES_USER: healthflow
+      POSTGRES_PASSWORD: healthflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.5
+    container_name: healthflow-keycloak
+    command: ["start-dev", "--import-realm"]
+    depends_on:
+      - postgres
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/healthflow
+      KC_DB_USERNAME: healthflow
+      KC_DB_PASSWORD: healthflow
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+    volumes:
+      - ./infra/keycloak/import:/opt/keycloak/data/import
+    ports:
+      - "8081:8080"
+
+  request-service:
+    build: ./request-service
+    container_name: healthflow-backend
+    depends_on:
+      - postgres
+      - keycloak
+    environment:
+      SPRING_PROFILES_ACTIVE: pilot
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/healthflow
+      SPRING_DATASOURCE_USERNAME: healthflow
+      SPRING_DATASOURCE_PASSWORD: healthflow
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/healthflow-municipal/protocol/openid-connect/certs
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8081/realms/healthflow-municipal
+    ports:
+      - "8080:8080"
+
+  healthflow-web:
+    build: ./healthflow-web
+    container_name: healthflow-frontend
+    depends_on:
+      - request-service
+    ports:
+      - "5173:80"
+
+volumes:
+  pgdata:

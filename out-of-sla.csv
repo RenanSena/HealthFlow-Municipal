@@ -1,0 +1,4 @@
+generatedAt,2026-01-17T21:39:22.265282900Z
+
+id,citizenId,requestType,priority,status,channel,createdAt,dueAt,slaBreached
+abc9f7ce-f921-4afc-8c20-9d31dc06bc0f,960f567e-9c58-4c20-b554-109716141630,TRANSPORT_URGENT,MEDIUM,RECEIVED,WEB,2026-01-17T21:19:47.771476Z,2026-01-17T20:19:58.331384Z,true

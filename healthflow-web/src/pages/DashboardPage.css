@@ -1,0 +1,172 @@
+.dashboard {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.dashboard-header h1 {
+  color: #646cff;
+  margin: 0;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logout-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #c82333;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.kpi-card {
+  background-color: #1a1a1a;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.kpi-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.kpi-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.kpi-card.breached {
+  border-left: 4px solid #dc3545;
+}
+
+.kpi-card.critical {
+  border-left: 4px solid #ffc107;
+}
+
+.downloads {
+  margin-bottom: 2rem;
+}
+
+.downloads h2 {
+  margin-bottom: 1rem;
+}
+
+.download-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.download-buttons button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.download-buttons button:hover {
+  background-color: #218838;
+}
+
+.out-of-sla {
+  margin-bottom: 2rem;
+}
+
+.out-of-sla h2 {
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+th {
+  background-color: #2a2a2a;
+  font-weight: 600;
+  color: #888;
+}
+
+tr:hover {
+  background-color: #2a2a2a;
+}
+
+.loading, .error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.2rem;
+}
+
+.error {
+  color: #dc3545;
+}
+
+.case-link {
+  color: #646cff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.case-link:hover {
+  text-decoration: underline;
+}
+
+.all-requests {
+  margin-top: 2rem;
+}
+
+.all-requests h2 {
+  margin-bottom: 1rem;
+}
+
+.sla-breached {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+.sla-ok {
+  color: #28a745;
+  font-weight: 600;
+}

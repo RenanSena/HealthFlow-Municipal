@@ -1,0 +1,66 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.2rem;
+}
+
+.app-header {
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #333;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #646cff;
+}
+
+.app-main {
+  flex: 1;
+}
+
+.app-footer {
+  background-color: #1a1a1a;
+  border-top: 1px solid #333;
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
+.legal-disclaimer {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0 0 0.5rem 0;
+}
+
+.support-email {
+  font-size: 0.75rem;
+  color: #666;
+  margin: 0;
+}
+
+.support-email a {
+  color: #646cff;
+  text-decoration: none;
+}
+
+.support-email a:hover {
+  text-decoration: underline;
+}

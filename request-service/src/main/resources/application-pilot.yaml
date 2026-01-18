@@ -1,0 +1,7 @@
+municipality:
+  name: "Municipio de Leiria"
+  legalDisclaimer: "Sistema de apoio à decisão. Não substitui avaliação clínica do SNS."
+  supportEmail: "saude@cm-leiria.pt"
+
+pilot:
+  seed-demo-data: true

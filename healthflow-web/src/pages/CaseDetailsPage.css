@@ -1,0 +1,325 @@
+.case-details {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.case-header h1 {
+  color: #646cff;
+  margin: 0;
+}
+
+.back-btn {
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background-color: #444;
+}
+
+.case-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.download-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  background-color: #218838;
+}
+
+.complete-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.complete-btn:hover {
+  background-color: #0056b3;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background-color: #1a1a1a;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.card h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.2rem;
+  color: #888;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.5rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-item.full-width {
+  grid-column: span 2;
+}
+
+.info-item .label {
+  font-size: 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.info-item .value {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge.priority-critical {
+  background-color: #dc3545;
+  color: white;
+}
+
+.badge.priority-high {
+  background-color: #fd7e14;
+  color: white;
+}
+
+.badge.priority-medium {
+  background-color: #ffc107;
+  color: black;
+}
+
+.badge.priority-low {
+  background-color: #28a745;
+  color: white;
+}
+
+.badge.status-received {
+  background-color: #6c757d;
+  color: white;
+}
+
+.badge.status-in_progress {
+  background-color: #007bff;
+  color: white;
+}
+
+.badge.status-completed {
+  background-color: #28a745;
+  color: white;
+}
+
+.badge.status-cancelled {
+  background-color: #dc3545;
+  color: white;
+}
+
+.badge.breached {
+  background-color: #dc3545;
+  color: white;
+}
+
+.badge.ok {
+  background-color: #28a745;
+  color: white;
+}
+
+.timeline-card {
+  margin-top: 1.5rem;
+}
+
+.no-events {
+  color: #888;
+  font-style: italic;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #333;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -1.5rem;
+  top: 0.25rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #646cff;
+  border: 2px solid #1a1a1a;
+}
+
+.timeline-content {
+  background-color: #2a2a2a;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.event-type {
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.event-type.request-created {
+  background-color: #28a745;
+  color: white;
+}
+
+.event-type.sla-defined {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.event-type.sla-breached {
+  background-color: #dc3545;
+  color: white;
+}
+
+.event-type.request-completed {
+  background-color: #6f42c1;
+  color: white;
+}
+
+.event-time {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.timeline-actor {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-payload {
+  margin-top: 0.5rem;
+}
+
+.payload-toggle {
+  background-color: #333;
+  color: #888;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.payload-toggle:hover {
+  background-color: #444;
+  color: #fff;
+}
+
+.payload-content {
+  margin-top: 0.5rem;
+  background-color: #1a1a1a;
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  color: #aaa;
+}
+
+.loading, .error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.2rem;
+}
+
+.error {
+  color: #dc3545;
+}
+
+.error-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  gap: 1rem;
+}
+
+.error-container button {
+  background-color: #646cff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}

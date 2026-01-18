@@ -1,0 +1,14 @@
+package com.healthflow.request.domain;
+
+public enum AuditEventType {
+  REQUEST_CREATED,
+  REQUEST_COMPLETED,
+  DATA_VALIDATED,
+  TYPE_CLASSIFIED,
+  PRIORITY_CALCULATED,
+  SLA_DEFINED,
+  ROUTED,
+  SCHEDULED,
+  EXECUTION_CONFIRMED,
+  SLA_BREACHED
+}

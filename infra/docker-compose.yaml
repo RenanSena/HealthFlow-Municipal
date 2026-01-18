@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: healthflow-postgres
+    environment:
+      POSTGRES_DB: healthflow
+      POSTGRES_USER: healthflow
+      POSTGRES_PASSWORD: healthflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - healthflow_pg_data:/var/lib/postgresql/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.5
+    container_name: healthflow-keycloak
+    command: ["start-dev", "--import-realm"]
+    depends_on:
+      - postgres
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/healthflow
+      KC_DB_USERNAME: healthflow
+      KC_DB_PASSWORD: healthflow
+
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./keycloak/import:/opt/keycloak/data/import
+
+volumes:
+  healthflow_pg_data:
